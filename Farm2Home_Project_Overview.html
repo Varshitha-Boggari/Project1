@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Farm2Home — Project Overview</title>
+  <style>
+    @page { size: A4; margin: 20mm 18mm; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; color: #1a1a1a; font-size: 11pt; line-height: 1.5; padding: 20mm 18mm; }
+
+    /* Header */
+    .header { text-align: center; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 3px solid #16a34a; }
+    .header h1 { font-size: 28pt; color: #16a34a; letter-spacing: -0.5px; }
+    .header h1 span { color: #1a1a1a; }
+    .header p { font-size: 11pt; color: #555; margin-top: 4px; }
+
+    /* Section */
+    .section { margin-bottom: 16px; }
+    .section-title { font-size: 14pt; font-weight: 700; color: #16a34a; margin-bottom: 8px; padding-bottom: 4px; border-bottom: 1.5px solid #e5e7eb; }
+
+    /* Tech Stack Grid */
+    .stack-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; }
+    .stack-item { display: flex; align-items: flex-start; gap: 6px; }
+    .stack-label { font-weight: 600; min-width: 110px; color: #333; }
+    .stack-value { color: #555; }
+
+    /* Pages Table */
+    table { width: 100%; border-collapse: collapse; font-size: 10pt; }
+    th { background: #f0fdf4; color: #166534; text-align: left; padding: 5px 8px; border: 1px solid #d1d5db; font-weight: 600; }
+    td { padding: 4px 8px; border: 1px solid #e5e7eb; vertical-align: top; }
+    tr:nth-child(even) td { background: #fafafa; }
+    .role-badge { display: inline-block; font-size: 8pt; padding: 1px 6px; border-radius: 8px; font-weight: 600; }
+    .role-public { background: #dbeafe; color: #1d4ed8; }
+    .role-customer { background: #f0fdf4; color: #16a34a; }
+    .role-farmer { background: #fef9c3; color: #a16207; }
+    .role-admin { background: #fce7f3; color: #be185d; }
+
+    /* Process Flow */
+    .process-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    .process-card { border: 1.5px solid #e5e7eb; border-radius: 8px; padding: 10px 12px; }
+    .process-card .step { font-size: 9pt; font-weight: 700; color: #16a34a; text-transform: uppercase; letter-spacing: 0.5px; }
+    .process-card h3 { font-size: 10.5pt; margin: 3px 0 4px; }
+    .process-card p { font-size: 9pt; color: #555; line-height: 1.4; }
+
+    /* DB */
+    .db-list { columns: 2; font-size: 9.5pt; color: #555; list-style: none; }
+    .db-list li { padding: 1px 0; }
+    .db-list li::before { content: "▸ "; color: #16a34a; font-weight: 700; }
+
+    /* Footer */
+    .footer { margin-top: 16px; padding-top: 8px; border-top: 1.5px solid #e5e7eb; text-align: center; font-size: 8.5pt; color: #999; }
+
+    .page-break { page-break-before: always; }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="header">
+    <h1><span>Farm</span>2Home</h1>
+    <p>Farm-to-Consumer Marketplace — Connecting farmers directly to consumers</p>
+  </div>
+
+  <!-- TECH STACK -->
+  <div class="section">
+    <div class="section-title">Tech Stack</div>
+    <div class="stack-grid">
+      <div class="stack-item"><span class="stack-label">Frontend</span><span class="stack-value">React 18 + TypeScript, Vite</span></div>
+      <div class="stack-item"><span class="stack-label">Styling</span><span class="stack-value">Tailwind CSS 3, shadcn/ui, Radix UI</span></div>
+      <div class="stack-item"><span class="stack-label">Animations</span><span class="stack-value">Framer Motion</span></div>
+      <div class="stack-item"><span class="stack-label">State Mgmt</span><span class="stack-value">React Context, React Query</span></div>
+      <div class="stack-item"><span class="stack-label">Routing</span><span class="stack-value">React Router DOM v6</span></div>
+      <div class="stack-item"><span class="stack-label">Forms</span><span class="stack-value">React Hook Form + Zod / Joi</span></div>
+      <div class="stack-item"><span class="stack-label">Backend</span><span class="stack-value">Node.js, Express 4, TypeScript</span></div>
+      <div class="stack-item"><span class="stack-label">Database</span><span class="stack-value">PostgreSQL (Supabase) with RLS</span></div>
+      <div class="stack-item"><span class="stack-label">Authentication</span><span class="stack-value">JWT + Email OTP verification</span></div>
+      <div class="stack-item"><span class="stack-label">Media Storage</span><span class="stack-value">Cloudinary (images)</span></div>
+      <div class="stack-item"><span class="stack-label">Email</span><span class="stack-value">Nodemailer (OTP delivery)</span></div>
+      <div class="stack-item"><span class="stack-label">Design</span><span class="stack-value">Mobile-first, Responsive (PWA-ready)</span></div>
+    </div>
+  </div>
+
+  <!-- DATABASE TABLES -->
+  <div class="section">
+    <div class="section-title">Database Schema (12 Tables)</div>
+    <ul class="db-list">
+      <li><strong>profiles</strong> — User accounts &amp; roles</li>
+      <li><strong>user_addresses</strong> — Delivery addresses</li>
+      <li><strong>farmers</strong> — Farmer profiles &amp; verification</li>
+      <li><strong>categories</strong> — Product categories</li>
+      <li><strong>products</strong> — Farm products catalog</li>
+      <li><strong>product_images</strong> — Cloudinary product images</li>
+      <li><strong>orders</strong> — Customer orders</li>
+      <li><strong>order_items</strong> — Items per order</li>
+      <li><strong>reviews</strong> — Product reviews &amp; ratings</li>
+      <li><strong>wishlists</strong> — User wishlists (DB-backed)</li>
+      <li><strong>cart_items</strong> — Shopping cart (DB-backed)</li>
+      <li><strong>otp_verifications</strong> — Email OTP tokens</li>
+    </ul>
+  </div>
+
+  <!-- PAGES OFFERED -->
+  <div class="section">
+    <div class="section-title">Pages Offered</div>
+    <table>
+      <thead>
+        <tr><th>#</th><th>Page</th><th>Route</th><th>Access</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Home</td><td>/</td><td><span class="role-badge role-public">Public</span></td><td>Hero, categories, popular products, nearby farmers, offers</td></tr>
+        <tr><td>2</td><td>Auth</td><td>/auth</td><td><span class="role-badge role-public">Public</span></td><td>Login, Signup, Forgot Password with Email OTP</td></tr>
+        <tr><td>3</td><td>Products</td><td>/products</td><td><span class="role-badge role-public">Public</span></td><td>Browse products — search, category filter, sort, pagination</td></tr>
+        <tr><td>4</td><td>Product Details</td><td>/products/:id</td><td><span class="role-badge role-public">Public</span></td><td>Product image, description, nutrition facts, add to cart</td></tr>
+        <tr><td>5</td><td>Farmers</td><td>/farmers</td><td><span class="role-badge role-public">Public</span></td><td>Browse verified farmers with search &amp; filters</td></tr>
+        <tr><td>6</td><td>Farmer Detail</td><td>/farmers/:id</td><td><span class="role-badge role-public">Public</span></td><td>Farmer profile, farm info, specializations, products</td></tr>
+        <tr><td>7</td><td>Cart</td><td>/cart</td><td><span class="role-badge role-customer">Customer</span></td><td>Cart items, quantity control, price summary</td></tr>
+        <tr><td>8</td><td>Checkout</td><td>/checkout</td><td><span class="role-badge role-customer">Customer</span></td><td>Address selection, payment, order placement</td></tr>
+        <tr><td>9</td><td>Wishlist</td><td>/wishlist</td><td><span class="role-badge role-customer">Customer</span></td><td>Saved products with add-to-cart quick action</td></tr>
+        <tr><td>10</td><td>Profile</td><td>/profile</td><td><span class="role-badge role-customer">Customer</span></td><td>Account hub, orders, settings navigation</td></tr>
+        <tr><td>11</td><td>My Profile</td><td>/my-profile</td><td><span class="role-badge role-customer">Customer</span></td><td>Edit personal info, avatar, DOB, gender</td></tr>
+        <tr><td>12</td><td>Addresses</td><td>/addresses</td><td><span class="role-badge role-customer">Customer</span></td><td>Manage delivery addresses (add, edit, default)</td></tr>
+        <tr><td>13</td><td>Settings</td><td>/settings</td><td><span class="role-badge role-customer">Customer</span></td><td>Theme, language, notification preferences</td></tr>
+        <tr><td>14</td><td>Farmer Onboarding</td><td>/farmer/onboarding</td><td><span class="role-badge role-farmer">Farmer</span></td><td>Multi-step farm registration &amp; document upload</td></tr>
+        <tr><td>15</td><td>Farmer Verification</td><td>/farmer/verification</td><td><span class="role-badge role-farmer">Farmer</span></td><td>Document verification status tracking</td></tr>
+        <tr><td>16</td><td>Farmer Dashboard</td><td>/farmer/dashboard</td><td><span class="role-badge role-farmer">Farmer</span></td><td>Products CRUD, orders, analytics, image management</td></tr>
+        <tr><td>17</td><td>Admin Dashboard</td><td>/admin/dashboard</td><td><span class="role-badge role-admin">Admin</span></td><td>User/farmer/product/order management, analytics</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="page-break"></div>
+
+  <!-- PROCESS / APPLICATION FLOW -->
+  <div class="section">
+    <div class="section-title">Application Process Flow</div>
+
+    <div class="process-grid" style="margin-bottom: 10px;">
+      <div class="process-card">
+        <div class="step">Step 1</div>
+        <h3>User Registration</h3>
+        <p>User signs up with email → receives OTP → verifies email → account created with role (customer/farmer). JWT token issued for session.</p>
+      </div>
+      <div class="process-card">
+        <div class="step">Step 2</div>
+        <h3>Browse &amp; Discover</h3>
+        <p>Customers explore products by category, search, or browse farmer profiles. Location-based filtering shows nearby farms. Recently viewed items tracked.</p>
+      </div>
+      <div class="process-card">
+        <div class="step">Step 3</div>
+        <h3>Wishlist &amp; Cart</h3>
+        <p>Save favorites to wishlist or add to cart. Both are DB-backed when logged in, localStorage fallback when not. Synced on login automatically.</p>
+      </div>
+    </div>
+
+    <div class="process-grid" style="margin-bottom: 10px;">
+      <div class="process-card">
+        <div class="step">Step 4</div>
+        <h3>Checkout &amp; Order</h3>
+        <p>Select delivery address → review cart → place order. Order stored in DB with items, amounts, and status tracking. Cart cleared after placement.</p>
+      </div>
+      <div class="process-card">
+        <div class="step">Step 5</div>
+        <h3>Farmer Management</h3>
+        <p>Farmers onboard by filling farm details → upload Aadhaar/PAN/photo to Cloudinary → submit for admin verification. Once approved, manage products.</p>
+      </div>
+      <div class="process-card">
+        <div class="step">Step 6</div>
+        <h3>Product Management</h3>
+        <p>Farmers create products with 4-step form (info, pricing, images, details). Upload multiple Cloudinary images, set primary, add nutrition facts.</p>
+      </div>
+    </div>
+
+    <div class="process-grid">
+      <div class="process-card">
+        <div class="step">Step 7</div>
+        <h3>Order Fulfillment</h3>
+        <p>Farmers view incoming orders on dashboard → update status (confirmed → packed → shipped → delivered). Customers track order progress.</p>
+      </div>
+      <div class="process-card">
+        <div class="step">Step 8</div>
+        <h3>Admin Oversight</h3>
+        <p>Admin dashboard for user management, farmer verification approval, product moderation (status/featured), order monitoring, and platform analytics.</p>
+      </div>
+      <div class="process-card">
+        <div class="step">Step 9</div>
+        <h3>Reviews &amp; Growth</h3>
+        <p>Customers leave reviews &amp; ratings on products. Ratings aggregated per product. Farmers build reputation, driving organic platform growth.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- API OVERVIEW -->
+  <div class="section">
+    <div class="section-title">API Architecture (RESTful)</div>
+    <table>
+      <thead>
+        <tr><th>Module</th><th>Base Route</th><th>Key Endpoints</th><th>Auth</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Auth</td><td>/api/auth</td><td>Login, Signup, Logout, Password Reset, Profile Update</td><td>Public / JWT</td></tr>
+        <tr><td>OTP</td><td>/api/otp</td><td>Send OTP, Verify OTP (signup, login, forgot password)</td><td>Public</td></tr>
+        <tr><td>Products</td><td>/api/products</td><td>List (search, filter, sort, paginate), Get by ID/slug</td><td>Public</td></tr>
+        <tr><td>Farmers (Public)</td><td>/api/farmers</td><td>List verified farmers, Get farmer detail + products</td><td>Public</td></tr>
+        <tr><td>Addresses</td><td>/api/addresses</td><td>CRUD, Set default address</td><td>JWT</td></tr>
+        <tr><td>Wishlist</td><td>/api/wishlist</td><td>Get, Add, Remove, Bulk check</td><td>JWT</td></tr>
+        <tr><td>Cart</td><td>/api/cart</td><td>Get, Add, Update quantity, Remove, Clear, Sync</td><td>JWT</td></tr>
+        <tr><td>Farmer Mgmt</td><td>/api/farmer</td><td>Onboard, Products CRUD, Images, Orders, Documents</td><td>JWT (Farmer)</td></tr>
+        <tr><td>Admin</td><td>/api/admin</td><td>Users, Farmers, Products, Orders, Analytics</td><td>JWT (Admin)</td></tr>
+        <tr><td>Upload</td><td>/api/upload</td><td>Avatar upload (Cloudinary)</td><td>JWT</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- KEY FEATURES -->
+  <div class="section">
+    <div class="section-title">Key Features</div>
+    <div class="stack-grid" style="font-size: 9.5pt;">
+      <div class="stack-item">✅ Mobile-first responsive design</div>
+      <div class="stack-item">✅ Email OTP authentication (no passwords required)</div>
+      <div class="stack-item">✅ Role-based access (Customer, Farmer, Admin)</div>
+      <div class="stack-item">✅ Cloudinary image management with auto-optimization</div>
+      <div class="stack-item">✅ Real-time product search with debounce</div>
+      <div class="stack-item">✅ DB-backed cart &amp; wishlist with offline fallback</div>
+      <div class="stack-item">✅ Multi-step farmer onboarding with KYC docs</div>
+      <div class="stack-item">✅ Product CRUD with multi-image upload</div>
+      <div class="stack-item">✅ Category-based filtering &amp; sorting</div>
+      <div class="stack-item">✅ Location-based farmer discovery</div>
+      <div class="stack-item">✅ Animated page transitions (Framer Motion)</div>
+      <div class="stack-item">✅ Row Level Security (RLS) on all tables</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Farm2Home Project Overview — Generated February 2026
+  </div>
+
+</body>
+</html>

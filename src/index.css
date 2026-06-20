@@ -1,0 +1,343 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Farm2Home Design System - Organic, Fresh, Nature-Friendly */
+
+@layer base {
+  :root {
+    /* Core Brand Colors */
+    --background: 45 33% 97%;
+    --foreground: 150 10% 15%;
+
+    /* Cards - Clean White */
+    --card: 0 0% 100%;
+    --card-foreground: 150 10% 15%;
+
+    /* Popover */
+    --popover: 0 0% 100%;
+    --popover-foreground: 150 10% 15%;
+
+    /* Primary - Forest Green */
+    --primary: 142 64% 32%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - Light Sage */
+    --secondary: 140 30% 94%;
+    --secondary-foreground: 142 64% 28%;
+
+    /* Muted - Soft Cream */
+    --muted: 45 25% 93%;
+    --muted-foreground: 150 8% 45%;
+
+    /* Accent - Fresh Lime */
+    --accent: 85 55% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Destructive */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders & Inputs */
+    --border: 140 15% 88%;
+    --input: 140 15% 88%;
+    --ring: 142 64% 32%;
+
+    /* Radius */
+    --radius: 1rem;
+
+    /* Sidebar */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 150 10% 15%;
+    --sidebar-primary: 142 64% 32%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 140 30% 94%;
+    --sidebar-accent-foreground: 142 64% 28%;
+    --sidebar-border: 140 15% 88%;
+    --sidebar-ring: 142 64% 32%;
+
+    /* Custom Farm2Home tokens */
+    --farm-green: 142 64% 32%;
+    --farm-green-light: 140 45% 45%;
+    --farm-lime: 85 55% 50%;
+    --farm-cream: 45 33% 97%;
+    --farm-earth: 30 30% 35%;
+    --farm-orange: 25 95% 55%;
+    
+    /* Shadows */
+    --shadow-soft: 0 2px 8px -2px hsl(150 10% 15% / 0.08);
+    --shadow-card: 0 4px 16px -4px hsl(150 10% 15% / 0.1);
+    --shadow-elevated: 0 8px 30px -8px hsl(150 10% 15% / 0.15);
+  }
+
+  .dark {
+    --background: 150 15% 8%;
+    --foreground: 45 20% 95%;
+
+    --card: 150 12% 12%;
+    --card-foreground: 45 20% 95%;
+
+    --popover: 150 12% 12%;
+    --popover-foreground: 45 20% 95%;
+
+    --primary: 142 55% 45%;
+    --primary-foreground: 150 15% 8%;
+
+    --secondary: 150 15% 18%;
+    --secondary-foreground: 142 55% 50%;
+
+    --muted: 150 12% 18%;
+    --muted-foreground: 140 10% 60%;
+
+    --accent: 85 50% 45%;
+    --accent-foreground: 150 15% 8%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 150 12% 20%;
+    --input: 150 12% 20%;
+    --ring: 142 55% 45%;
+
+    --sidebar-background: 150 12% 10%;
+    --sidebar-foreground: 45 20% 95%;
+    --sidebar-primary: 142 55% 45%;
+    --sidebar-primary-foreground: 150 15% 8%;
+    --sidebar-accent: 150 12% 18%;
+    --sidebar-accent-foreground: 142 55% 50%;
+    --sidebar-border: 150 12% 20%;
+    --sidebar-ring: 142 55% 45%;
+
+    --shadow-soft: 0 2px 8px -2px hsl(0 0% 0% / 0.3);
+    --shadow-card: 0 4px 16px -4px hsl(0 0% 0% / 0.4);
+    --shadow-elevated: 0 8px 30px -8px hsl(0 0% 0% / 0.5);
+  }
+
+  /* High Contrast Mode */
+  .high-contrast {
+    --primary: 142 80% 28%;
+    --foreground: 0 0% 0%;
+    --card-foreground: 0 0% 0%;
+    --muted-foreground: 0 0% 30%;
+  }
+
+  .dark.high-contrast {
+    --primary: 142 80% 55%;
+    --foreground: 0 0% 100%;
+    --card-foreground: 0 0% 100%;
+    --muted-foreground: 0 0% 75%;
+  }
+
+  /* Font Size Adjustments */
+  .text-normal {
+    font-size: 16px;
+  }
+
+  .text-large {
+    font-size: 18px;
+  }
+
+  .text-xlarge {
+    font-size: 20px;
+  }
+
+  /* Reduced Motion */
+  .reduce-motion,
+  .reduce-motion * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight text-foreground;
+  }
+
+  /* Focus visible for keyboard navigation */
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-background;
+  }
+
+  /* Skip link for accessibility */
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-primary focus:text-primary-foreground focus:rounded-lg;
+  }
+}
+
+@layer utilities {
+  /* Custom gradients */
+  .gradient-hero {
+    background: linear-gradient(
+      135deg,
+      hsl(142 64% 32% / 0.9) 0%,
+      hsl(142 64% 28% / 0.95) 100%
+    );
+  }
+
+  .gradient-card {
+    background: linear-gradient(
+      180deg,
+      hsl(0 0% 100%) 0%,
+      hsl(45 33% 98%) 100%
+    );
+  }
+
+  .gradient-accent {
+    background: linear-gradient(
+      135deg,
+      hsl(85 55% 50%) 0%,
+      hsl(142 64% 40%) 100%
+    );
+  }
+
+  .gradient-offer {
+    background: linear-gradient(
+      135deg,
+      hsl(142 64% 35%) 0%,
+      hsl(85 55% 45%) 100%
+    );
+  }
+
+  /* Shadows */
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-elevated {
+    box-shadow: var(--shadow-elevated);
+  }
+
+  /* Interactive hover effects */
+  .hover-lift {
+    @apply transition-all duration-300;
+  }
+
+  .hover-lift:hover {
+    @apply -translate-y-1 shadow-elevated;
+  }
+
+  /* Shimmer loading effect */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      hsl(var(--muted)) 0%,
+      hsl(var(--muted-foreground) / 0.1) 50%,
+      hsl(var(--muted)) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: 200% 0;
+    }
+    100% {
+      background-position: -200% 0;
+    }
+  }
+
+  /* Pulse glow effect */
+  .pulse-glow {
+    animation: pulseGlow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% {
+      box-shadow: 0 0 0 0 hsl(var(--primary) / 0.4);
+    }
+    50% {
+      box-shadow: 0 0 0 8px hsl(var(--primary) / 0);
+    }
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+/* Hide scrollbar for horizontal scroll areas on mobile */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Swipe hint animation */
+@keyframes swipeHint {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-10px);
+  }
+}
+
+.swipe-hint {
+  animation: swipeHint 2s ease-in-out infinite;
+}
+
+/* Touch-friendly tap highlight */
+@media (hover: none) {
+  button, a, [role="button"] {
+    -webkit-tap-highlight-color: hsl(var(--primary) / 0.1);
+  }
+}
+
+/* Fix hover states on touch devices */
+@media (hover: none) and (pointer: coarse) {
+  /* Remove hover effects that cause sticky states on touch */
+  button:hover,
+  a:hover,
+  [role="button"]:hover {
+    background-color: inherit;
+  }
+  
+  /* Only apply active states for touch feedback */
+  button:active,
+  a:active,
+  [role="button"]:active {
+    opacity: 0.8;
+  }
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
